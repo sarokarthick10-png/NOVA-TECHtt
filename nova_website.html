@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova — Simple Website</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0b1020; --panel: #141c32; --text: #f5f7ff; --muted: #aab4cc; --accent: #8b9cff; }
+    body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { width: 100%; padding: 20px 8%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #26304a; background: rgba(11,16,32,.92); position: sticky; top: 0; }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; gap: 26px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .95rem; transition: .2s; }
+    nav a:hover, nav a.active { color: white; }
+    main { min-height: 78vh; }
+    .page { display: none; max-width: 1100px; margin: auto; padding: 90px 8% 70px; animation: appear .3s ease; }
+    .page.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: bold; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.08; max-width: 760px; margin-bottom: 24px; }
+    h1 span { color: var(--accent); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 18px; }
+    p { color: var(--muted); max-width: 680px; font-size: 1.05rem; margin-bottom: 22px; }
+    .button { display: inline-block; padding: 13px 22px; border-radius: 9px; background: var(--accent); color: #10162b; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 35px; }
+    .card { background: var(--panel); border: 1px solid #26304a; border-radius: 16px; padding: 25px; }
+    .card h3 { margin-bottom: 10px; }
+    .card p { font-size: .95rem; margin: 0; }
+    .info-list { margin-top: 28px; display: grid; gap: 14px; max-width: 720px; }
+    .info-row { background: var(--panel); border: 1px solid #26304a; border-radius: 12px; padding: 18px 20px; color: var(--muted); }
+    .info-row strong { color: var(--text); display: block; margin-bottom: 4px; }
+    footer { text-align: center; padding: 25px; color: #7f8aa6; border-top: 1px solid #26304a; font-size: .88rem; }
+    @media (max-width: 700px) {
+      header { padding: 17px 5%; flex-direction: column; gap: 14px; }
+      nav { gap: 22px; }
+      .page { padding: 65px 6% 55px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NOVA<span>.</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home" class="active" data-page="home">Home</a>
+      <a href="#about" data-page="about">About</a>
+      <a href="#info" data-page="info">Info</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="eyebrow">Welcome to Nova</div>
+      <h1>A simple space for <span>big ideas.</span></h1>
+      <p>A clean and modern website starter. Explore the pages to learn what this website is about and find useful information.</p>
+      <a class="button" href="#about" data-go="about">Explore more</a>
+      <div class="cards">
+        <article class="card"><h3>Simple Design</h3><p>A neat layout that keeps the content clear and easy to read.</p></article>
+        <article class="card"><h3>Easy Navigation</h3><p>Move between Home, About and Info without loading another file.</p></article>
+        <article class="card"><h3>Responsive</h3><p>Works comfortably on desktop, tablet and mobile screens.</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="eyebrow">Who we are</div>
+      <h2>About Us</h2>
+      <p>Nova is a sample website created to demonstrate a straightforward three-page website experience. The goal is to keep things simple, attractive and user-friendly.</p>
+      <div class="cards">
+        <article class="card"><h3>Our Mission</h3><p>Present information in a clear and welcoming way.</p></article>
+        <article class="card"><h3>Our Vision</h3><p>Make useful digital experiences accessible to everyone.</p></article>
+        <article class="card"><h3>Our Values</h3><p>Clarity, creativity and simplicity in every detail.</p></article>
+      </div>
+    </section>
+
+    <section id="info" class="page">
+      <div class="eyebrow">Learn more</div>
+      <h2>Information</h2>
+      <p>Here are a few basic details about this sample website.</p>
+      <div class="info-list">
+        <div class="info-row"><strong>Website type</strong>Static HTML website</div>
+        <div class="info-row"><strong>Pages</strong>Home, About and Info</div>
+        <div class="info-row"><strong>Technologies</strong>HTML, CSS and JavaScript</div>
+        <div class="info-row"><strong>How to use</strong>Open this file in any modern web browser and use the navigation links.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Nova. Simple website demo.</footer>
+
+  <script>
+    const links = document.querySelectorAll('nav a, [data-go]');
+    const pages = document.querySelectorAll('.page');
+    function showPage(name) {
+      if (!document.getElementById(name)) name = 'home';
+      pages.forEach(page => page.classList.toggle('active', page.id === name));
+      document.querySelectorAll('nav a').forEach(link =>
+        link.classList.toggle('active', link.dataset.page === name)
+      );
+      history.replaceState(null, '', '#' + name);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    links.forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      showPage(link.dataset.page || link.dataset.go);
+    }));
+    const initialPage = location.hash.slice(1);
+    if (initialPage) showPage(initialPage);
+  </script>
+</body>
+</html>
